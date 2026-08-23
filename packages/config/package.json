@@ -1,0 +1,37 @@
+{
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": {
+      "types": "./eslint/index.d.mts",
+      "default": "./eslint/index.mjs"
+    },
+    "./prettier": "./prettier.config.mjs",
+    "./typescript/base.json": "./typescript/base.json",
+    "./tailwind.css": "./tailwind.css",
+    "./vitest": {
+      "types": "./vitest.config.d.mts",
+      "default": "./vitest.config.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write . --config prettier.config.mjs --ignore-path ../../.prettierignore",
+    "format:check": "prettier --check . --config prettier.config.mjs --ignore-path ../../.prettierignore"
+  },
+  "dependencies": {
+    "vite": "8.2.2",
+    "vitest": "4.1.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.67.0"
+  }
+}

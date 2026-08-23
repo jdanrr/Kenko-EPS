@@ -1,0 +1,38 @@
+{
+  "name": "@repo/public-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.19.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "typecheck": "astro check",
+    "format": "prettier --write . --config ../../packages/config/prettier.config.mjs --ignore-path ../../.prettierignore",
+    "format:check": "prettier --check . --config ../../packages/config/prettier.config.mjs --ignore-path ../../.prettierignore"
+  },
+  "dependencies": {
+    "@repo/ui": "workspace:*",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.2.4",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@repo/config": "workspace:*",
+    "@types/node": "26.2.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-astro": "1.7.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "typescript": "6.0.3",
+    "vite": "8.2.2",
+    "vitest": "4.1.11"
+  }
+}
