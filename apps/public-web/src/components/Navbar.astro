@@ -1,0 +1,137 @@
+---
+import logo from "@/images/kenko_logo.png";
+
+const navigationItems = [
+  { label: "Inicio", href: "/" },
+  { label: "Afiliados", href: "/afiliados" },
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Acceso", href: "/acceso" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrentPage = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="site-header relative z-50 bg-blue-500 shadow-[0_1px_0_rgb(255_255_255/0.16)]">
+  <nav
+    class="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8"
+    aria-label="Navegación principal"
+  >
+    <a
+      class="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-300"
+      href="/"
+      aria-label="Kenko Salud, ir al inicio"
+    >
+      <img
+        src={logo.src}
+        alt="Kenko Salud"
+        width={logo.width}
+        height={logo.height}
+        class="h-15 w-22 object-contain"
+        loading="eager"
+      />
+    </a>
+
+    <button
+      class="menu-button inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/40 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300 md:hidden"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+    >
+      <span class="sr-only">Abrir menú de navegación</span>
+      <span class="menu-icon flex w-5 flex-col gap-1.25" aria-hidden="true">
+        <span class="h-0.5 w-full rounded-full bg-current transition-transform duration-200"></span>
+        <span class="h-0.5 w-full rounded-full bg-current transition-opacity duration-200"></span>
+        <span class="h-0.5 w-full rounded-full bg-current transition-transform duration-200"></span>
+      </span>
+    </button>
+
+    <div
+      id="site-menu"
+      class="absolute inset-x-0 top-full hidden border-t border-white/15 bg-blue-500 px-4 py-3 shadow-lg sm:px-6 md:static md:block md:border-0 md:bg-transparent md:px-0 md:py-0 md:shadow-none"
+      data-menu
+    >
+      <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
+        {
+          navigationItems.map((item) => {
+            const active = isCurrentPage(item.href);
+
+            return (
+              <li>
+                <a
+                  class:list={[
+                    "group relative flex min-h-11 items-center rounded-lg px-4 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300 md:min-h-10 md:px-3",
+                    active && "bg-white/12",
+                  ]}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                  <span
+                    class:list={[
+                      "absolute inset-x-4 bottom-1 h-0.5 origin-left rounded-full bg-yellow-300 transition-transform duration-200 md:inset-x-3",
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                    ]}
+                    aria-hidden="true"
+                  ></span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+
+  if (menu && menuToggle) {
+    const setMenuState = (isOpen: boolean) => {
+      menu.classList.toggle("hidden", !isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+      menuToggle.classList.toggle("is-open", isOpen);
+    };
+
+    menuToggle.addEventListener("click", () => {
+      setMenuState(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuState(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuState(false);
+        menuToggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .menu-button.is-open .menu-icon span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-button.is-open .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-button.is-open .menu-icon span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon span {
+      transition-duration: 0.01ms;
+    }
+  }
+</style>
